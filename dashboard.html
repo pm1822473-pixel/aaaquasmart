@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Trading Dashboard</title>
+
+<style>
+
+body{
+background: radial-gradient(circle at top,#0f2f36,#04161b);
+font-family: Arial;
+color:white;
+text-align:center;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.card{
+background:#071f26;
+padding:18px 28px;
+border-radius:14px;
+
+box-shadow:
+0 0 10px #00ffc8,
+0 0 20px #00ffc8 inset;
+
+font-size:18px;
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+margin:6px;
+}
+
+button{
+background:#00ffc8;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+font-weight:bold;
+}
+
+table{
+margin:auto;
+width:80%;
+border-collapse:collapse;
+margin-top:30px;
+
+box-shadow:0 0 20px #00ffc8;
+border-radius:12px;
+overflow:hidden;
+}
+
+th{
+background:#00ffc8;
+color:#002b33;
+padding:12px;
+}
+
+td{
+padding:10px;
+background:#041a20;
+}
+
+.win{
+color:#00ff88;
+font-weight:bold;
+}
+
+.loss{
+color:#ff4b4b;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>⚡ Trading Dashboard</h1>
+
+<div class="stats">
+
+<div class="card">Total Trades: {{total}}</div>
+<div class="card">Wins: {{wins}}</div>
+<div class="card">Losses: {{losses}}</div>
+<div class="card">Win Rate: {{winrate}}%</div>
+<div class="card">Total Pips: {{total_pips}}</div>
+
+</div>
+
+<h2>Add Trade</h2>
+
+<form method="POST">
+
+<input name="pair" placeholder="Pair">
+
+<input name="entry" placeholder="Entry">
+
+<input name="exit" placeholder="Exit">
+
+<button>Add Trade</button>
+
+</form>
+
+<h2>Trades</h2>
+
+<table>
+
+<tr>
+<th>Pair</th>
+<th>Pips</th>
+<th>Result</th>
+</tr>
+
+{% for t in trades %}
+
+<tr>
+
+<td>{{t.pair}}</td>
+<td>{{t.pips}}</td>
+
+<td class="{% if t.result=='Win' %}win{% else %}loss{% endif %}">
+{{t.result}}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>🤖 AI Assistant</h2>
+
+<form method="POST">
+
+<input name="question" placeholder="Ask AI about trading">
+
+<button>Ask</button>
+
+</form>
+
+<p>{{ai_answer}}</p>
+
+</body>
+</html>
